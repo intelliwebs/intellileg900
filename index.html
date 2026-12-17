@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTELLI LEG-900 · Estación de Cálculo y Consulta Normativa</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #121519;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 14px;
+      background: #1b1e23;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .badge {
+      background: rgba(229, 154, 26, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(229, 154, 26, 0.45);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      background: #2b3038;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #3a414c;
+    }
+
+    .btn-primary {
+      background: #e59a1a;
+      color: #121519;
+      border-color: #fbbf24;
+    }
+
+    .btn-primary:hover {
+      background: #f5a623;
+    }
+
+    .frame-wrapper {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background: #121519;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .status-note {
+      position: fixed;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11px;
+      max-width: 340px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      z-index: 20;
+    }
+
+    .status-note a {
+      color: #fbbf24;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span>INTELLI LEG-900</span>
+        <span class="badge">GITHUB PAGES</span>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" onclick="reloadFrame()">Recargar</button>
+        <a class="btn btn-primary" href="https://script.google.com/macros/s/AKfycbyncmFd4zzt2B8JYNRJGHPP_-dvyPDeIfNWGSHI6uI_NqANgNeZyd9lsoC_OcljRjDbsw/exec" target="_blank" rel="noopener noreferrer">
+          Abrir en pestaña nueva
+        </a>
+      </div>
+    </header>
+
+    <main class="frame-wrapper">
+      <iframe
+        id="apps-script-frame"
+        src="https://script.google.com/macros/s/AKfycbyncmFd4zzt2B8JYNRJGHPP_-dvyPDeIfNWGSHI6uI_NqANgNeZyd9lsoC_OcljRjDbsw/exec"
+        title="INTELLI LEG-900 · Estación de Cálculo y Consulta Normativa"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        allowfullscreen
+        loading="eager"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </main>
+  </div>
+
+  <div id="embed-help" class="status-note">
+    Si no carga dentro del marco en tu navegador, <a href="https://script.google.com/macros/s/AKfycbyncmFd4zzt2B8JYNRJGHPP_-dvyPDeIfNWGSHI6uI_NqANgNeZyd9lsoC_OcljRjDbsw/exec" target="_blank" rel="noopener noreferrer">abrí la aplicación directamente aquí</a> o verificá que la Web App de Apps Script esté publicada para <strong>Cualquier usuario</strong>.
+  </div>
+
+  <script>
+    function reloadFrame() {
+      const frame = document.getElementById("apps-script-frame");
+      if (!frame) return;
+      const baseUrl = "https://script.google.com/macros/s/AKfycbyncmFd4zzt2B8JYNRJGHPP_-dvyPDeIfNWGSHI6uI_NqANgNeZyd9lsoC_OcljRjDbsw/exec";
+      frame.src = `${baseUrl}?t=${Date.now()}`;
+    }
+  </script>
+</body>
+</html>
